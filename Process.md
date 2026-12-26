@@ -6,7 +6,7 @@
 
 ### Basic Stuff
 
-> Stuff in <mark>\<example\></mark> mean that you need to replace `example` with what it states.  
+> Stuff in \<<mark>example<mark>\> mean that you need to replace <mark>`example`</mark> with what it states.  
 > For example: Dir/\<ProjectName\>, Here you need to replace `ProjectName` with the actual project name.  
   
 > Stuff in \[example\] mean that replacing `example` with what it states is optional.
