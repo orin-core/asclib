@@ -1,8 +1,21 @@
+// Copyright (c) 2026 idk why this thing here. All Rights Reserved.
+// 
+// -- automation.linux.x86_32.cxx
+// -> This file is used to generate the 32 bit x86 assembly linux syscall files
+// -> THE CODE AHEAD IS VERY BAD AND IDK BAD I GUESS
+// !!! DONT READ THIS THING.... YOU WILL BE DISAPPOINTED !!!
+
 #include <iostream>
 #include <string>
 #include <fstream>
 #include <ios>
 #include <filesystem>
+
+// This code is pretty bad
+// In simple words
+// I suck at making stuff
+// So naturally this thing sucks at making stuff too
+
 
 void error(std::string message) {
     std::cout << "\x1b[31;1mERROR::\x1b[0;1m " << message << "\x1b[0m\n";
@@ -20,7 +33,7 @@ int main() {
         std::cout << "\x1b[1mName?\n\x1b[0;1;34m>> \x1b[0m";
         std::cin >> name;
 
-        if (name.empty() && name.find(' ' != std::string::npos)) {
+        if (name.empty() && name.find(' ') != std::string::npos) {
             error("Invalid name. try again");
             goto NAME_IN;
         }
@@ -38,7 +51,6 @@ int main() {
             goto ARGC_IN;
         }
 
-        SYSCALL_IN:
         std::cout << "\x1b[1msyscall number\n\x1b[0;1;34m>> \x1b[0m";
         std::cin >> syscall;
 
@@ -64,7 +76,7 @@ int main() {
             std::string ofs = "# . ";
             std::string ars = "";
 
-            for (int i = 1; i <= argc; ++i) {
+            for (unsigned int i = 1; i <= argc; ++i) {
                 rcb += (std::string)" a"+std::to_string(i);
                 ofs += (std::string)" "+(i*4<9?"0"+std::to_string(i*4):std::to_string(i*4));
                 ars += (std::string)"    movl "+std::to_string(i*4)+"(%esp), %e"+(i*4 < 12 ? ((i*4 == 4) ? "bx\n" : ((i*4 == 8 ? "cx\n" : "dx\n"))) : (i*4 < 21 ? ((i*4 == 16) ? "si\n" : "di\n") : "bp\n"));
