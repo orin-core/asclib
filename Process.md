@@ -7,7 +7,7 @@
 ##### Basic Structure
 
 ```html
-src/<architecture>/<platform>/
+<base_dir>/<architecture>/<platform>/
 ```
 
 
