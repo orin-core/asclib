@@ -1,0 +1,17 @@
+[
+  {
+    "directory": "/home/uki/FOLDER/i00/main.quest/quest.asclib",
+    "arguments": ["clang++", "-std=c++17", "-Iincludes", "-c", "utils/automation/generators/automation.linux.x86_32.syscalls.cxx"],
+    "file": "/home/uki/FOLDER/i00/main.quest/quest.asclib/utils/automation/generators/automation.linux.x86_32.syscalls.cxx"
+  },
+  {
+    "directory": "/home/uki/FOLDER/i00/main.quest/quest.asclib",
+    "arguments": ["clang++", "-std=c++17", "-Iincludes", "-c", "utils/Builder/src/main.cxx"],
+    "file": "/home/uki/FOLDER/i00/main.quest/quest.asclib/utils/Builder/src/main.cxx"
+  },
+  {
+    "directory": "/home/uki/FOLDER/i00/main.quest/quest.asclib",
+    "arguments": ["clang++", "-std=c++17", "-Iincludes", "-c", "utils/automation/generators/automation.linux.x86_64.syscalls.cxx"],
+    "file": "/home/uki/FOLDER/i00/main.quest/quest.asclib/utils/automation/generators/automation.linux.x86_64.syscalls.cxx"
+  }
+]

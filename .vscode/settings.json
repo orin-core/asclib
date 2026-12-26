@@ -1,0 +1,6 @@
+{
+  "clangd.fallbackFlags": [
+    "-Iincludes"
+  ],
+  "C_Cpp.intelliSenseEngine": "disabled"
+}

@@ -14,18 +14,7 @@
 		#define FLAG_UTIL_FALSE 0
 	#endif
 
-	#ifndef FLAG_UTIL_BOOL
-		#define FLAG_UTIL_BOOL bool
-	#endif
-
-	FLAG_UTIL_BOOL flag_util_compare_strings_end_pos(const char* string1, const char* string2, long long int end_pos);
-	FLAG_UTIL_BOOL flag_util_compare_strings(const char* string1, const char* string2);
-	void flag_util_remove_character_from_beginning(char c, char** buf);
-	int flag_util_get_string_length(const char* string);
-	
-	long long int flagType_EQ_find_arg_position(const char* flag_to_find, int argc, char** argv);
 	int flagType_EQ_find_and_get_arg_value(const char* flag_to_find, int argc, char** argv, char** buf);
-	int flagType_POS_find_arg_position(const char* flag_to_find, int argc, char** argv);
 	int flagType_POS_find_and_get_arg_value(const char* flag_to_find, int argc, char** argv, char** buf);
 
 	int flagType_AUTO_find_and_get_arg_value(const char* flag_to_find, int argc, char** argv, char** buf);
@@ -35,11 +24,11 @@
 		// Utility implementaions
 		//
 
-		void flag_util_remove_character_from_beginning(char c, char** buf) {
+		void flagUtilRemoveCharactersFromBeginning(char c, char** buf) {
 			while (*buf[0] == c) *buf = *buf+1;
 		}
 
-		int flag_util_get_string_length(const char* string) {
+		int flagUtilGetStringLength(const char* string) {
 			long long returnV = 0;
 			while (string[returnV]) {
 				returnV++;
@@ -48,12 +37,12 @@
 			return returnV;
 		}
 
-		FLAG_UTIL_BOOL flag_util_compare_strings(const char* string1, const char* string2) {
-			if (flag_util_get_string_length(string1) != flag_util_get_string_length(string2)) {
+		int flagUtilCompareStrings(const char* string1, const char* string2) {
+			if (flagUtilGetStringLength(string1) != flagUtilGetStringLength(string2)) {
 				return FLAG_UTIL_FALSE;
 			}
 
-			long long indx = flag_util_get_string_length(string1);
+			long long indx = flagUtilGetStringLength(string1);
 
 			while (indx > 0) {
 				if (string1[indx-1] != string2[indx-1]) {
@@ -66,8 +55,8 @@
 			return FLAG_UTIL_TRUE;
 		}
 
-		FLAG_UTIL_BOOL flag_util_compare_strings_end_pos(const char* string1, const char* string2, long long int end_pos) {
-			if (flag_util_get_string_length(string1) >= end_pos && flag_util_get_string_length(string2) >= end_pos) {
+		int flagUtilCompareStringEndPos(const char* string1, const char* string2, long long int end_pos) {
+			if (flagUtilGetStringLength(string1) >= end_pos && flagUtilGetStringLength(string2) >= end_pos) {
 				long long indx = end_pos;
 
 				while (indx > 0) {
@@ -86,18 +75,18 @@
 
 		long long int flagType_EQ_find_arg_position(const char* flag_to_find, int argc, char** argv) {
 			long long int index = 1;
-			long long int length = flag_util_get_string_length(flag_to_find);
-
+			long long int length = flagUtilGetStringLength(flag_to_find);
+			
 			while (argc > 1 && index < argc) {
-				if (length <= flag_util_get_string_length(argv[index])) {
-					if (flag_util_compare_strings_end_pos(flag_to_find, argv[index], length) == FLAG_UTIL_TRUE) {
+				if (length <= flagUtilGetStringLength(argv[index])) {
+					if (flagUtilCompareStringEndPos(flag_to_find, argv[index], length) == FLAG_UTIL_TRUE) {
 						return index;
 					}
 				}
 				
 				index++;
 			}
-
+			
 			return -1;
 		}
 
@@ -112,13 +101,13 @@
 			}
 
 			*buf = argv[argPos];
-			*buf = *buf+flag_util_get_string_length(flag_to_find)+1;
+			*buf = *buf+flagUtilGetStringLength(flag_to_find)+1;
 			
 			#ifndef FLAG_UTILITY_NO_TRIM_LEADING_SPACES
-				flag_util_remove_character_from_beginning(' ', buf);	
+				flagUtilRemoveCharactersFromBeginning(' ', buf);	
 			#endif
 
-			if (flag_util_get_string_length(*buf) == 0) {
+			if (flagUtilGetStringLength(*buf) == 0) {
 				return -1;
 			}
 
@@ -129,7 +118,7 @@
 			int i = 1;
 
 			while (argc > i) {
-				if (flag_util_compare_strings(flag_to_find, argv[i])) {
+				if (flagUtilCompareStrings(flag_to_find, argv[i])) {
 					return i;
 				}
 
@@ -152,7 +141,7 @@
 			*buf = argv[fPos+1];
 			
 			#ifndef FLAG_UTILITY_NO_TRIM_LEADING_SPACES
-				flag_util_remove_character_from_beginning(' ', buf);	
+				flagUtilRemoveCharactersFromBeginning(' ', buf);	
 			#endif
 
 			return FLAG_UTIL_TRUE;

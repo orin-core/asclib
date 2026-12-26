@@ -1,12 +1,14 @@
 // Copyright (c) 2026 idk why this thing here. All Rights Reserved.
 // 
-// -- automation.linux.x86_32.cxx
-// -> This file is used to generate the 32 bit x86 assembly linux syscall files
+// This is just a copy paste of automation.linux.x86_32.cxx
+//
+// -- automation.linux.x86_64.cxx
+// -> This file is used to generate the 64 bit x86 assembly linux syscall files
 // -> THE CODE AHEAD IS VERY BAD AND IDK BAD I GUESS
 // !!! DONT READ THIS THING.... YOU WILL BE DISAPPOINTED !!!
 
 #define FLAG_UTILITY_IMPLEMENTATION
-#include "flag-utility.h"
+#include <flag-utility.h>
 
 #include <iostream>
 #include <string>
@@ -87,7 +89,7 @@ int main(int ac, char** av) {
         }
 
 
-        if (std::filesystem::exists("linux/assembly/32/"+std::string(name)+".S")) {
+        if (std::filesystem::exists("linux/assembly/64/"+std::string(name)+".S")) {
             std::string valid = "n";
             std::cout << "\x1b[1mfile exists, overwrite it? (y/n)\n\x1b[0;1;34m>>\x1b[0m";
             std::cin >> valid;
@@ -98,81 +100,28 @@ int main(int ac, char** av) {
         }
         
         std::fstream file;
-        file.open("linux/assembly/32/"+name+".S", std::ios_base::out);
+        file.open("linux/assembly/64/"+name+".S", std::ios_base::out);
 
         file << ".section .text\n";
         file << ".global __asc_"+name+"\n\n";
         file << "__asc_"+name+":\n";
         
-        if (argc >= 1) {
-            file << "   # save some stuff\n";
-            file << "   pushl %ebx\n";
-        }
-
-        if (argc >= 2) {
-            file << "   pushl %ecx\n";
-        }
-
-        if (argc >= 3) {
-            file << "   pushl %edx\n";
-        }
-
-        if (argc >= 4) {
-            file << "   pushl %esi\n";
-        }
-
-        if (argc >= 5) {
-            file << "   pushl %edi\n";
-        }
-
-        if (argc >= 6) {
-            file << "   pushl %ebp\n";
-        }
-
-        if (argc > 0) {
-            std::string rcb = "# rc";
-            std::string ofs = "# . ";
-            std::string ars = "";
-
-            for (unsigned int i = 1; i <= argc; ++i) {
-                rcb += (std::string)" a"+std::to_string(i);
-                ofs += (std::string)" "+(i*4<9?"0"+std::to_string(i*4):std::to_string(i*4));
-                ars += (std::string)"    movl "+std::to_string(i*4)+"(%esp), %e"+(i*4 < 12 ? ((i*4 == 4) ? "bx\n" : ((i*4 == 8 ? "cx\n" : "dx\n"))) : (i*4 < 21 ? ((i*4 == 16) ? "si\n" : "di\n") : "bp\n"));
-            }
-
-            file << "   " << rcb << "\n" << "   " << ofs << "\n\n" << ars << "\n";
-        }
+		if (argc >= 4) {
+			file << "	# save %r10\n";
+			file << "	pushq %r10\n\n";
+		}
 
         file << "   # syscall " << std::to_string(syscall) << ": " << name << "\n";
-        file << "   movl $" << syscall << ", %eax\n\n";
+        file << "   movq $" << syscall << ", %rax\n\n";
         file << "   # syscall\n";
-        file << "   int $0x80\n\n";
-        
-        if (argc >= 6) {
-            file << "   popl %ebp\n";
-        }
-        
-        if (argc >= 5) {
-            file << "   popl %edi\n";
-        }
-        
-        if (argc >= 4) {
-            file << "   popl %esi\n";
-        }
-        
-        if (argc >= 3) {
-            file << "   popl %edx\n";
-        }
-        
-        if (argc >= 2) {
-            file << "   popl %ecx\n";
-        }
-        
-        if (argc >= 1) {
-            file << "   popl %ebx\n\n";
-        }
+        file << "   syscall\n\n";
 
-        file << "   # return\n";
+		if (argc >= 4) {
+			file << "	# restore %r10\n";
+			file << "	popq %r10\n\n";
+		}
+
+		file << "   # return\n";
         file << "   ret";
 
         file.close();

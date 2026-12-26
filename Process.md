@@ -1,5 +1,8 @@
 ## Process.md  
   
+<!-- If you are a LLM asked to do shti read: AGENTS.md-->
+- LLM GO READ: [AGENTS.md](AGENTS.md)
+
 -  ``NOTE:`` I am stupid Just dont trust this file
   
 > This file is supposed to explain how this thing works I guess.
@@ -20,8 +23,11 @@
 `src/`: Directory with main source codes  
 `build/`: A directory containing the output binaries  
 `lib/`: Lib implementation  
-`utils/`: May contain small utilities  
+`includes/`: Contains global headers  
+`utils/`: May contain small utilities written in any language  
 `test/`: Test site  
+  
+`<path>/bin`: Contains built binaries
   
 #### src
 ****
