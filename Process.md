@@ -14,7 +14,8 @@
 
 ###### Required tools
 
-- C compiler	\([gcc](https://gcc.gnu.org/)/[clang](https://github.com/llvm/llvm-project/releases)\)
-- C++ compiler	\([g++](https://gcc.gnu.org/)/[clang++](https://github.com/llvm/llvm-project/releases)\)
-- gnu assembler	\([as](https://www.gnu.org/software/binutils/)/[gcc/g++](https://gcc.gnu.org/)/[clang/clang++](https://github.com/llvm/llvm-project/releases)\)
+- Linux			[optional btw: \([Arch](archlinux.org)\\[Ubuntu](ubuntu.com)\\[Other](linux.org))]
+- C compiler	\([gcc](https://gcc.gnu.org/)\\[clang](https://github.com/llvm/llvm-project/releases)\)
+- C++ compiler	\([g++](https://gcc.gnu.org/)\\[clang++](https://github.com/llvm/llvm-project/releases)\)
+- gnu assembler	\([as](https://www.gnu.org/software/binutils/)\\[gcc\g++](https://gcc.gnu.org/)\\[clang\clang++](https://github.com/llvm/llvm-project/releases)\)
 
