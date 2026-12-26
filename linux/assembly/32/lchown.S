@@ -2,18 +2,20 @@
 .global __asc_lchown
 
 __asc_lchown:
-    # rc a0 a1 a2
-    # .  04 08 12
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
     movl 4(%esp), %ebx
-    movl 8(%esp), %ecx
-    movl 12(%esp), %edx
 
-    # syscall 16: lchown
-    movl $16, %ebx
+   # syscall 16: lchown
+   movl $16, %eax
 
-    # syscall
-    int $0x80
+   # syscall
+   int $0x80
 
-    # return 
-    ret
+   popl %ebx
+
+   # return
+   ret

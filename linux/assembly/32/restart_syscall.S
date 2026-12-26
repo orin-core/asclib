@@ -2,11 +2,20 @@
 .global __asc_restart_syscall
 
 __asc_restart_syscall:
-    # syscall 0: restart_stscall
-    movl $0, %eax
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
-    # syscall
-    int $0x80
+    movl 4(%esp), %ebx
 
-    # return
-    ret
+   # syscall 0: restart_syscall
+   movl $0, %eax
+
+   # syscall
+   int $0x80
+
+   popl %ebx
+
+   # return
+   ret

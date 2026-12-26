@@ -2,16 +2,20 @@
 .global __asc_time
 
 __asc_time:
-    # rc a0
-    # .  04
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
-    movq 4(%esp), %ebx
+    movl 4(%esp), %ebx
 
-    # syscall 13: time
-    movq $13, %eax
+   # syscall 13: time
+   movl $13, %eax
 
-    # syscall
-    int $0x80
+   # syscall
+   int $0x80
 
-    # return
-    ret
+   popl %ebx
+
+   # return
+   ret

@@ -2,16 +2,20 @@
 .global __asc_unlink
 
 __asc_unlink:
-    # rc a0
-    # .  04
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
     movl 4(%esp), %ebx
 
-    # syscall 10: unlink
-    movl $10, %eax
+   # syscall 10: unlink
+   movl $10, %eax
 
-    # syscall
-    int $0x80
+   # syscall
+   int $0x80
 
-    # return
-    ret
+   popl %ebx
+
+   # return
+   ret

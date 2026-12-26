@@ -2,16 +2,20 @@
 .global __asc_oldstat
 
 __asc_oldstat:
-    # rc a0 a1
-    # .  04 08
-    movl 4(%eax), %ebx
-    movl 8(%eax), %ecx
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
-    # syscall 18: oldstat
-    movl $18, %eax
+    movl 4(%esp), %ebx
 
-    # syscall
-    int $0x80
+   # syscall 18: oldstat
+   movl $18, %eax
 
-    # return
-    ret
+   # syscall
+   int $0x80
+
+   popl %ebx
+
+   # return
+   ret

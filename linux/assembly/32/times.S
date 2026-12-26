@@ -2,8 +2,10 @@
 .global __asc_times
 
 __asc_times:
+   # save some stuff
+   pushl %ebx
    # rc a1
-   # .  0
+   # .  04
 
     movl 4(%esp), %ebx
 
@@ -12,6 +14,8 @@ __asc_times:
 
    # syscall
    int $0x80
+
+   popl %ebx
 
    # return
    ret

@@ -2,8 +2,10 @@
 .global __asc_brk
 
 __asc_brk:
+   # save some stuff
+   pushl %ebx
    # rc a1
-   # .  0
+   # .  04
 
     movl 4(%esp), %ebx
 
@@ -12,6 +14,8 @@ __asc_brk:
 
    # syscall
    int $0x80
+
+   popl %ebx
 
    # return
    ret

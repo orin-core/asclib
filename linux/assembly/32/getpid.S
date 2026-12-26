@@ -2,12 +2,20 @@
 .global __asc_getpid
 
 __asc_getpid:
-    
-    # syscall 20: getpid
-    movl $20, %eax
+   # save some stuff
+   pushl %ebx
+   # rc a1
+   # .  04
 
-    # syscall
-    int $0x80
+    movl 4(%esp), %ebx
 
-    # return
-    ret
+   # syscall 20: getpid
+   movl $20, %eax
+
+   # syscall
+   int $0x80
+
+   popl %ebx
+
+   # return
+   ret

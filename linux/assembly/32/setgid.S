@@ -2,8 +2,10 @@
 .global __asc_setgid
 
 __asc_setgid:
+   # save some stuff
+   pushl %ebx
    # rc a1
-   # .  0
+   # .  04
 
     movl 4(%esp), %ebx
 
@@ -12,6 +14,8 @@ __asc_setgid:
 
    # syscall
    int $0x80
+
+   popl %ebx
 
    # return
    ret
