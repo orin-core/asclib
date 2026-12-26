@@ -6,10 +6,10 @@
 
 ### Basic Stuff
 
-> Stuff in <example> mean that you need to replace `example` with what it states.
-> For example: Dir/<ProjectName>, Here you need to replace `ProjectName` with the actual project name.  
+> Stuff in \<example\> mean that you need to replace `example` with what it states.
+> For example: Dir/\<ProjectName\>, Here you need to replace `ProjectName` with the actual project name.  
   
-> Stuff in [example] mean that replacing `example` with what it states is optional.
+> Stuff in \[example\] mean that replacing `example` with what it states is optional.
 
 #### Folder structure
 
