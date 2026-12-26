@@ -4,10 +4,17 @@
 
 > This file is supposed to explain how this thing works I guess.
 
-##### Basic Structure
+##### Basic Stuff
+
+###### Folder structure
 
 ```html
 <BaseDir>/<architecture>/<platform>
 ```
 
+###### Required tools
+
+- C compiler	\([gcc](https://gcc.gnu.org/)/[clang](https://github.com/llvm/llvm-project/releases)\)
+- C++ compiler	\([g++](https://gcc.gnu.org/)/[clang++](https://github.com/llvm/llvm-project/releases)\)
+- gnu assembler	\([as](https://www.gnu.org/software/binutils/)/[gcc/g++](https://gcc.gnu.org/)/[clang/clang++](https://github.com/llvm/llvm-project/releases)\)
 
