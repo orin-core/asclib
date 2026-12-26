@@ -1,6 +1,5 @@
 #### Process.md  
--  ``NOTE:`` I am stupid<br>
-   Just dont trust this file  
-```
-> This file will tell you how this thing works or is written I guess
 
+-  ``NOTE:`` I am stupid Just dont trust this file
+
+> This file is supposed to explain how this thing works I guess.
