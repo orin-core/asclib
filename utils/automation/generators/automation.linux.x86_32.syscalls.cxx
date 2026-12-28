@@ -87,7 +87,7 @@ int main(int ac, char** av) {
         }
 
 
-        if (std::filesystem::exists("linux/assembly/32/"+std::string(name)+".S")) {
+        if (std::filesystem::exists("src/libasc/x86_32/linux/syscalls"+std::string(name)+".S")) {
             std::string valid = "n";
             std::cout << "\x1b[1mfile exists, overwrite it? (y/n)\n\x1b[0;1;34m>>\x1b[0m";
             std::cin >> valid;

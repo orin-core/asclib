@@ -89,7 +89,7 @@ int main(int ac, char** av) {
         }
 
 
-        if (std::filesystem::exists("linux/assembly/64/"+std::string(name)+".S")) {
+        if (std::filesystem::exists("src/libasc/x86_64/linux/syscalls/"+std::string(name)+".S")) {
             std::string valid = "n";
             std::cout << "\x1b[1mfile exists, overwrite it? (y/n)\n\x1b[0;1;34m>>\x1b[0m";
             std::cin >> valid;
@@ -100,15 +100,16 @@ int main(int ac, char** av) {
         }
         
         std::fstream file;
-        file.open("linux/assembly/64/"+name+".S", std::ios_base::out);
+        file.open("src/libasc/x86_64/linux/syscalls/"+name+".S", std::ios_base::out);
 
         file << ".section .text\n";
         file << ".global __asc_"+name+"\n\n";
         file << "__asc_"+name+":\n";
         
 		if (argc >= 4) {
-			file << "	# save %r10\n";
-			file << "	pushq %r10\n\n";
+			file << "	# save %r10 and move %rcx in %r10\n";
+			file << "	pushq %r10\n";
+			file << "	movq %rcx, %r10\n\n";
 		}
 
         file << "   # syscall " << std::to_string(syscall) << ": " << name << "\n";
